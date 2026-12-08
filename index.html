@@ -43,8 +43,25 @@
         .modal-counter-label{font-size:12px;color:var(--t3);margin-top:2px}
         body.modal-open{overflow:hidden}
 
+        /* ===== LIVE BAR ===== */
+        .live-bar{position:fixed;top:3px;left:0;width:100%;z-index:1800;background:rgba(6,14,9,.95);border-bottom:1px solid var(--bg-green);padding:8px 20px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--t2)}
+        .live-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.5s ease infinite}
+        @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,.4)}50%{opacity:.8;box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+        .live-count{font-weight:700;color:var(--gold)}
+
+        /* ===== SOCIAL PROOF TOAST ===== */
+        .toast-container{position:fixed;bottom:20px;left:20px;z-index:1400;pointer-events:none}
+        .toast{background:var(--card);border:1px solid var(--bg-gold);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;max-width:340px;box-shadow:0 8px 32px rgba(0,0,0,.5);opacity:0;transform:translateY(20px) scale(.95);transition:all .4s ease;pointer-events:auto;margin-top:8px}
+        .toast.show{opacity:1;transform:translateY(0) scale(1)}
+        .toast.hide{opacity:0;transform:translateY(-10px) scale(.95)}
+        .toast-icon{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--gold-bg);border:1px solid var(--bg-gold);display:flex;align-items:center;justify-content:center;font-size:16px}
+        .toast-body{flex:1}
+        .toast-name{font-size:13px;font-weight:600;color:var(--t1)}
+        .toast-msg{font-size:12px;color:var(--t2);margin-top:2px}
+        .toast-time{font-size:10px;color:var(--t3);margin-top:3px}
+
         /* ===== HEADER ===== */
-        header{position:fixed;top:3px;left:0;width:100%;z-index:999;background:rgba(6,14,9,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bg-gold)}
+        header{position:fixed;top:33px;left:0;width:100%;z-index:999;background:rgba(6,14,9,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bg-gold)}
         .hi{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
         .hb{font-family:'Playfair Display',Georgia,serif;font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
         .hc{padding:10px 20px;background:linear-gradient(135deg,var(--gold-d),var(--gold));border-radius:8px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0A1A0F;text-decoration:none;transition:all .3s;opacity:0;pointer-events:none}
@@ -68,7 +85,7 @@
         .hero{padding:120px 20px 60px;text-align:center;position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;justify-content:center}
         .hero::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at 50% 30%,rgba(27,107,58,.06) 0%,transparent 60%),radial-gradient(ellipse at 50% 90%,rgba(200,168,78,.04) 0%,transparent 50%);pointer-events:none}
         .hero-inner{position:relative;z-index:1;max-width:600px;margin:0 auto}
-        .hero-mockup{margin:32px auto 36px;max-width:300px}.hero-mockup img{filter:drop-shadow(0 16px 40px rgba(0,0,0,.6))}
+        .hero-mockup{margin:32px auto 36px;max-width:420px}.hero-mockup img{filter:drop-shadow(0 16px 40px rgba(0,0,0,.6))}
         .hero-tagline{font-size:14px;color:var(--t3);margin-top:8px;font-style:italic}
         .hero-sub{font-size:17px;line-height:1.7;color:var(--t2);margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto}
         .hero-scroll{font-size:13px;color:var(--t3);display:flex;align-items:center;justify-content:center;gap:8px;animation:bounce 2s ease infinite;cursor:pointer}
@@ -110,12 +127,18 @@
         .fc{font-size:11px;color:var(--t3);line-height:1.5}.fls{margin-top:10px;display:flex;justify-content:center;gap:20px}.fls a{font-size:11px;color:var(--t3);transition:color .3s}.fls a:hover{color:var(--gold)}
         @media(min-width:640px){.cg{grid-template-columns:repeat(2,1fr)}.ts{grid-template-columns:repeat(3,1fr)}}
         @media(min-width:768px){section{padding:100px 20px}.h1{font-size:44px}.h2{font-size:34px}.sl{font-size:22px}.pq p{font-size:26px}.stn{font-size:36px}.hero{padding:140px 20px 80px}.hero-mockup{max-width:340px}.modal-title{font-size:30px}}
-        @media(max-width:480px){section{padding:60px 16px}.h1{font-size:28px}.h2{font-size:24px}.sp{font-size:16px}.sl{font-size:18px}.pq p{font-size:19px}.si-pair{grid-template-columns:1fr}.ps{grid-template-columns:1fr}.pcv{font-size:44px}.hero{padding:110px 16px 50px}.hero-mockup{max-width:240px}.hero .h1{font-size:26px}.modal-card{padding:28px 20px}.modal-title{font-size:22px}}
+        @media(max-width:480px){section{padding:60px 16px}.h1{font-size:28px}.h2{font-size:24px}.sp{font-size:16px}.sl{font-size:18px}.pq p{font-size:19px}.si-pair{grid-template-columns:1fr}.ps{grid-template-columns:1fr}.pcv{font-size:44px}.hero{padding:110px 16px 50px}.hero-mockup{max-width:360px}.hero .h1{font-size:26px}.modal-card{padding:28px 20px}.modal-title{font-size:22px}}
         .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:translateY(0)}
     </style>
 </head>
 <body class="modal-open">
 <div class="fs"></div>
+
+<!-- ===== BARRA AO VIVO ===== -->
+<div class="live-bar">
+    <div class="live-dot"></div>
+    <span><span class="live-count" id="liveCount">347</span> patriotas conectados agora</span>
+</div>
 
 <!-- ===== MODAL DE CAPTURA ===== -->
 <div class="modal-overlay active" id="captureModal">
@@ -173,6 +196,9 @@
 
 <!-- FINAL CTA --><section class="fcta reveal"><div class="si" style="text-align:center"><div class="badge">&#127463;&#127479; O momento &eacute; agora</div><h2 class="h2">O sistema quer que você fique no escuro.<br><span class="gt">Não deixe.</span></h2><p class="sp" style="text-align:center;max-width:520px;margin:0 auto 12px">Cada patriota informado é um obstáculo para quem quer reescrever a história. Cada um que fica parado é espaço que o outro lado ocupa.</p><p class="sp" style="text-align:center;max-width:520px;margin:0 auto 32px"><strong>R$ 14,90.</strong> Menos que um café. Mais que um ato de protesto. <em>Escolha o seu lado.</em></p><a href="#oferta" class="cta">Quero meu exemplar &rarr;</a></div></section>
 
+<!-- Toast de prova social -->
+<div class="toast-container" id="toastContainer"></div>
+
 <footer><div class="fb">&#9733; Acervo Patriota</div><div class="fc">&copy; 2024 Acervo Patriota. Todos os direitos reservados.<br>Conte&uacute;do independente. Sem vincula&ccedil;&atilde;o partid&aacute;ria.</div><div class="fls"><a href="#">Termos de uso</a><a href="#">Privacidade</a><a href="#">Contato</a></div></footer>
 
 <script>
@@ -183,6 +209,42 @@ document.querySelectorAll('.fq').forEach(function(b){b.addEventListener('click',
 var rv=document.querySelectorAll('.reveal');function cr(){var w=window.innerHeight;rv.forEach(function(e){if(e.getBoundingClientRect().top<w-60)e.classList.add('visible')})}window.addEventListener('scroll',cr);window.addEventListener('load',cr);
 var hc=document.getElementById('hCta');function chc(){var s=window.scrollY,p=document.body.scrollHeight-window.innerHeight;if(s>p*.45)hc.classList.add('v');else hc.classList.remove('v')}window.addEventListener('scroll',chc);
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(this.getAttribute('href'));if(t){var h=document.querySelector('header').offsetHeight+10;window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-h,behavior:'smooth'})}})});
+// ===== SOCIAL PROOF TOASTS =====
+var toastNames=['Carlos M.','Ana Paula S.','Roberto F.','Marcos T.','Luciana R.','José A.','Fernanda L.','Pedro H.','Cláudia B.','Antônio G.','Patrícia V.','João Paulo N.','Sandra C.','Ricardo D.','Maria Helena O.','Wellington S.','Rosângela P.','Edilson F.','Tereza M.','Francisco J.'];
+var toastMsgs=['acabou de fortalecer o movimento','garantiu seu exemplar agora','entrou para o Acervo Patriota','mais um patriota na causa','se juntou ao movimento','garantiu o acesso completo','fortaleceu a retomada','mais uma voz que não se cala'];
+var toastCities=['SP','RJ','MG','BA','PR','RS','PE','CE','GO','PA','SC','MA','PB','AM','AL','RN','PI','MT','MS','DF','ES','SE','RO','TO','AC','AP','RR'];
+var toastTimes=['agora mesmo','há 1 min','há 2 min','há poucos segundos'];
+var tc=document.getElementById('toastContainer'),toastActive=false,toastScrollOk=false;
+
+function showToast(){
+    if(!toastScrollOk||toastActive)return;
+    toastActive=true;
+    var n=toastNames[Math.floor(Math.random()*toastNames.length)];
+    var m=toastMsgs[Math.floor(Math.random()*toastMsgs.length)];
+    var c=toastCities[Math.floor(Math.random()*toastCities.length)];
+    var t=toastTimes[Math.floor(Math.random()*toastTimes.length)];
+    var el=document.createElement('div');
+    el.className='toast';
+    el.innerHTML='<div class="toast-icon">&#127463;&#127479;</div><div class="toast-body"><div class="toast-name">'+n+' &mdash; '+c+'</div><div class="toast-msg">'+m+'</div><div class="toast-time">'+t+'</div></div>';
+    tc.appendChild(el);
+    setTimeout(function(){el.classList.add('show')},50);
+    setTimeout(function(){el.classList.remove('show');el.classList.add('hide');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);toastActive=false},400)},4000);
+}
+
+// Só dispara os toasts quando o usuário chega perto da oferta
+window.addEventListener('scroll',function(){
+    var oferta=document.getElementById('oferta');
+    if(oferta){
+        var rect=oferta.getBoundingClientRect();
+        if(rect.top<window.innerHeight+600)toastScrollOk=true;
+    }
+});
+setInterval(showToast,6000);
+
+// ===== LIVE COUNTER =====
+var lc=document.getElementById('liveCount'),base=347;
+setInterval(function(){var d=Math.floor(Math.random()*7)-3;base=Math.max(280,Math.min(420,base+d));lc.textContent=base},3000);
+
 document.getElementById('ckBtn').addEventListener('click',function(e){e.preventDefault();alert('Configure o link do checkout: substitua pela URL do Hotmart, Kiwify ou outra plataforma.')});
 </script>
 </body>
