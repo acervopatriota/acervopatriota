@@ -44,21 +44,34 @@
         body.modal-open{overflow:hidden}
 
         /* ===== LIVE BAR ===== */
-        .live-bar{position:fixed;top:3px;left:0;width:100%;z-index:1800;background:rgba(6,14,9,.95);border-bottom:1px solid var(--bg-green);padding:8px 20px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--t2)}
+        .live-bar{position:fixed;top:3px;left:0;width:100%;z-index:1800;background:rgba(22,40,28,.98);border-bottom:1px solid rgba(34,197,94,.3);padding:8px 20px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:#e0e0e0}
         .live-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.5s ease infinite}
         @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,.4)}50%{opacity:.8;box-shadow:0 0 0 6px rgba(34,197,94,0)}}
         .live-count{font-weight:700;color:var(--gold)}
 
         /* ===== SOCIAL PROOF TOAST ===== */
         .toast-container{position:fixed;bottom:20px;left:20px;z-index:1400;pointer-events:none}
-        .toast{background:var(--card);border:1px solid var(--bg-gold);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;max-width:340px;box-shadow:0 8px 32px rgba(0,0,0,.5);opacity:0;transform:translateY(20px) scale(.95);transition:all .4s ease;pointer-events:auto;margin-top:8px}
+        .toast{background:#1a2e20;border:1px solid rgba(34,197,94,.35);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;max-width:340px;box-shadow:0 8px 32px rgba(0,0,0,.6),0 0 20px rgba(34,197,94,.08);opacity:0;transform:translateY(20px) scale(.95);transition:all .4s ease;pointer-events:auto;margin-top:8px}
         .toast.show{opacity:1;transform:translateY(0) scale(1)}
         .toast.hide{opacity:0;transform:translateY(-10px) scale(.95)}
-        .toast-icon{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--gold-bg);border:1px solid var(--bg-gold);display:flex;align-items:center;justify-content:center;font-size:16px}
+        .toast-icon{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);display:flex;align-items:center;justify-content:center;font-size:16px}
         .toast-body{flex:1}
-        .toast-name{font-size:13px;font-weight:600;color:var(--t1)}
-        .toast-msg{font-size:12px;color:var(--t2);margin-top:2px}
-        .toast-time{font-size:10px;color:var(--t3);margin-top:3px}
+        .toast-name{font-size:13px;font-weight:700;color:#fff}
+        .toast-msg{font-size:12px;color:#22c55e;margin-top:2px;font-weight:500}
+        .toast-time{font-size:10px;color:#9DB5A5;margin-top:3px}
+
+        /* ===== URGENCY BLOCK ===== */
+        .urgency{background:rgba(153,44,44,.08);border:1px solid rgba(153,44,44,.3);border-radius:12px;padding:28px 24px;margin-top:32px;text-align:left}
+        .urgency-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+        .urgency-icon{font-size:20px}
+        .urgency-title{font-size:15px;font-weight:700;color:#e85454;text-transform:uppercase;letter-spacing:1px}
+        .urgency p{font-size:14px;line-height:1.7;color:var(--t2);margin-bottom:12px}
+        .urgency p:last-child{margin-bottom:0}
+        .urgency strong{color:#e85454}
+        .urgency em{color:var(--t1);font-style:normal;font-weight:600}
+        .urgency-counter{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;padding:14px;background:rgba(153,44,44,.1);border:1px solid rgba(153,44,44,.2);border-radius:8px;text-align:center}
+        .urgency-counter .uc-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:#e85454}
+        .urgency-counter .uc-label{font-size:12px;color:var(--t2)}
 
         /* ===== HEADER ===== */
         header{position:fixed;top:33px;left:0;width:100%;z-index:999;background:rgba(6,14,9,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bg-gold)}
@@ -192,6 +205,20 @@
 
 <!-- BLOCO 10: OFERTA --><section class="offer reveal" id="oferta"><div class="si"><div class="badge">Sua vez de fazer parte</div><h2 class="h2">Garanta seu exemplar.<br><span class="gt">Fortaleça o movimento.</span></h2><div style="text-align:center;margin:28px 0"><img src="img/ebook-mockup.png" alt="E-book" style="max-width:260px;margin:0 auto;filter:drop-shadow(0 12px 32px rgba(0,0,0,.5))" loading="lazy"></div><div class="oc"><div class="oh"><h3>&#9733; Pacote Completo &mdash; Acervo Patriota</h3></div><div class="ob"><div class="oi-list"><div class="oi"><div class="ok">&#10003;</div><div class="ot"><strong>E-book completo</strong> &mdash; 189 páginas, 16 capítulos com fontes</div></div><div class="oi"><div class="ok">&#10003;</div><div class="ot"><strong>Anexo exclusivo</strong> &mdash; A conta, decisão por decisão</div></div><div class="oi"><div class="ok">&#10003;</div><div class="ot"><strong>Guia &ldquo;80 Realizações&rdquo;</strong> &mdash; Resumo visual para compartilhar</div></div><div class="oi"><div class="ok">&#10003;</div><div class="ot"><strong>Kit &ldquo;Dados Contra a Narrativa&rdquo;</strong> &mdash; Compilado com fontes</div></div><div class="oi"><div class="ok">&#10003;</div><div class="ot"><strong>Acesso ao Grupo VIP</strong> &mdash; Comunidade de patriotas informados</div></div></div><div class="pb"><div class="po">De R$ 97,00</div><div class="pc"><span class="pcr">R$</span><span class="pcv">14</span><span class="pcc">,90</span></div><div class="pi">Pagamento único &middot; Sem mensalidades</div></div><div class="symbolic"><p><strong>Por que R$ 14,90?</strong> Porque nosso objetivo não é lucrar — é espalhar a verdade. Este é um valor simbólico em apoio ao movimento. Cada exemplar que chega na mão de um patriota é mais um passo rumo à retomada do nosso Brasil.</p></div><a href="#" class="cta cta-full" id="ckBtn">Garantir meu exemplar agora</a><div class="og">&#128274; Garantia incondicional de 7 dias &mdash; 100% de volta.</div><div class="pm">Pix &middot; Cartão (até 12x) &middot; Boleto</div></div></div></div></section>
 
+<!-- URGÊNCIA / AMEAÇA -->
+<section class="reveal" style="background:var(--bg);border-top:1px solid rgba(153,44,44,.2)"><div class="si">
+    <div class="urgency">
+        <div class="urgency-header"><span class="urgency-icon">&#9888;</span><span class="urgency-title">Aviso importante</span></div>
+        <p>Desde que esta página foi publicada, recebemos <strong>diversas ameaças</strong> para tirá-la do ar. Pressão de todos os lados — plataformas, denúncias em massa, tentativas de derrubar o domínio.</p>
+        <p>Nós não sabemos por quanto tempo este site vai continuar disponível. Pode ser uma semana. Podem ser dias. <em>Pode ser que amanhã você tente acessar e esta página já não exista mais.</em></p>
+        <p>Além disso, esta edição tem <strong>tiragem limitada</strong>. Quando os exemplares disponíveis acabarem, não haverá reposição imediata. Quem ficou de fora, ficou de fora.</p>
+        <p style="margin-bottom:0">Se você chegou até aqui, leu a história inteira e sentiu que isso importa — <em>não deixe para depois.</em> Depois pode ser tarde.</p>
+        <div class="urgency-counter">
+            <div><div class="uc-num" id="stockCount">127</div><div class="uc-label">exemplares restantes nesta edição</div></div>
+        </div>
+    </div>
+</div></section>
+
 <!-- FAQ --><section class="faq reveal"><div class="si"><h2 class="h2" style="text-align:center">Perguntas <span class="gt">comuns</span></h2><div class="fl"><div class="fi"><button class="fq">Como recebo o e-book?<span class="fa-icon">+</span></button><div class="fa"><div class="fai">Imediatamente após o pagamento, você recebe o link no e-mail. PDF para celular, tablet ou computador. Pix e cartão: instantâneo. Boleto: até 3 dias úteis.</div></div></div><div class="fi"><button class="fq">O pagamento é seguro?<span class="fa-icon">+</span></button><div class="fa"><div class="fai">Sim. Processado por plataformas certificadas com criptografia. Seus dados financeiros não passam por nós.</div></div></div><div class="fi"><button class="fq">E se eu não gostar?<span class="fa-icon">+</span></button><div class="fa"><div class="fai">7 dias de garantia incondicional. Devolvemos 100% sem perguntas e sem burocracia.</div></div></div><div class="fi"><button class="fq">R$ 14,90 é o preço mesmo?<span class="fa-icon">+</span></button><div class="fa"><div class="fai">Sim. É um valor simbólico porque nosso objetivo não é lucro — é alcance. Quanto mais gente informada, mais forte o movimento.</div></div></div><div class="fi"><button class="fq">Como ajudo a espalhar?<span class="fa-icon">+</span></button><div class="fa"><div class="fai">Garanta o seu e compartilhe o link desta página. Stories, grupo da família, WhatsApp. A retomada começa pela informação.</div></div></div></div></div></section>
 
 <!-- FINAL CTA --><section class="fcta reveal"><div class="si" style="text-align:center"><div class="badge">&#127463;&#127479; O momento &eacute; agora</div><h2 class="h2">O sistema quer que você fique no escuro.<br><span class="gt">Não deixe.</span></h2><p class="sp" style="text-align:center;max-width:520px;margin:0 auto 12px">Cada patriota informado é um obstáculo para quem quer reescrever a história. Cada um que fica parado é espaço que o outro lado ocupa.</p><p class="sp" style="text-align:center;max-width:520px;margin:0 auto 32px"><strong>R$ 14,90.</strong> Menos que um café. Mais que um ato de protesto. <em>Escolha o seu lado.</em></p><a href="#oferta" class="cta">Quero meu exemplar &rarr;</a></div></section>
@@ -240,6 +267,10 @@ window.addEventListener('scroll',function(){
     }
 });
 setInterval(showToast,6000);
+
+// ===== STOCK COUNTER =====
+var sc=document.getElementById('stockCount'),stock=127;
+setInterval(function(){if(Math.random()>.6){stock=Math.max(23,stock-1);sc.textContent=stock}},15000);
 
 // ===== LIVE COUNTER =====
 var lc=document.getElementById('liveCount'),base=347;
