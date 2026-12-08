@@ -1,895 +1,848 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acervo Patriota — Arquivo Documental e Memória Histórica</title>
-    <meta name="description" content="O registro documental completo que tentam apagar da história recente do Brasil. Acesse o dossiê antes que saia do ar.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Merriweather:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-dark: #0A0E17;
-            --bg-card: #111827;
-            --bg-light: #F8FAFC;
-            --text-light: #F8FAFC;
-            --text-muted: #94A3B8;
-            --text-dark: #0F172A;
-            --green-primary: #16A34A;
-            --green-hover: #15803D;
-            --yellow-accent: #EAB308;
-            --red-alert: #DC2626;
-            --border-subtle: rgba(255, 255, 255, 0.1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Bloqueio de scroll enquanto o modal está ativo */
-        body.modal-open {
-            overflow: hidden;
-        }
-
-        /* =========================================
-           CAMADA 1: POP-UP DE PORTARIA (LEAD GATE)
-           ========================================= */
-        .gate-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(5, 8, 15, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
-        }
-
-        .gate-overlay.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .gate-modal {
-            background: #111827;
-            border: 1px solid rgba(234, 179, 8, 0.35);
-            border-radius: 16px;
-            max-width: 460px;
-            width: 100%;
-            padding: 32px 24px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
-            position: relative;
-            text-align: center;
-        }
-
-        .gate-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(220, 38, 38, 0.15);
-            border: 1px solid rgba(220, 38, 38, 0.4);
-            color: #FCA5A5;
-            font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            padding: 6px 12px;
-            border-radius: 999px;
-            margin-bottom: 16px;
-        }
-
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            background-color: #EF4444;
-            border-radius: 50%;
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-        }
-
-        .gate-modal h2 {
-            font-family: 'Merriweather', serif;
-            font-size: 1.45rem;
-            line-height: 1.3;
-            color: #FFFFFF;
-            margin-bottom: 12px;
-        }
-
-        .gate-modal h2 span {
-            color: var(--yellow-accent);
-        }
-
-        .gate-modal p {
-            font-size: 0.92rem;
-            color: #CBD5E1;
-            margin-bottom: 22px;
-        }
-
-        .gate-form {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            text-align: left;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #94A3B8;
-            margin-bottom: 4px;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 13px 14px;
-            border-radius: 8px;
-            border: 1px solid #334155;
-            background: #0F172A;
-            color: #FFFFFF;
-            font-size: 0.95rem;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .form-group input:focus {
-            border-color: var(--yellow-accent);
-        }
-
-        .gate-btn {
-            margin-top: 6px;
-            width: 100%;
-            padding: 15px;
-            background: var(--green-primary);
-            hover: var(--green-hover);
-            color: #FFFFFF;
-            font-weight: 800;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.1s;
-            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.4);
-        }
-
-        .gate-btn:hover {
-            background: var(--green-hover);
-        }
-
-        .gate-btn:active {
-            transform: scale(0.99);
-        }
-
-        .gate-privacy {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            font-size: 0.75rem;
-            color: #64748B;
-            margin-top: 14px;
-        }
-
-        /* =========================================
-           CAMADA 2: PÁGINA DE VENDAS (ESTILO PORTAL)
-           ========================================= */
-        .top-ticker {
-            background: #991B1B;
-            color: #FFFFFF;
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-align: center;
-            padding: 8px 16px;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-        }
-
-        .portal-header {
-            background: #070A11;
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 14px 20px;
-        }
-
-        .header-inner {
-            max-width: 960px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 900;
-            font-size: 1.15rem;
-            letter-spacing: -0.02em;
-            color: #FFFFFF;
-        }
-
-        .brand-flag {
-            display: inline-block;
-            width: 14px;
-            height: 14px;
-            background: linear-gradient(135deg, #16A34A 50%, #EAB308 50%);
-            border-radius: 3px;
-        }
-
-        .header-tag {
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--yellow-accent);
-            border: 1px solid rgba(234, 179, 8, 0.3);
-            padding: 4px 10px;
-            border-radius: 4px;
-            text-transform: uppercase;
-        }
-
-        .container {
-            max-width: 820px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 44px 0 36px;
-            text-align: center;
-        }
-
-        .kicker {
-            display: inline-block;
-            color: var(--yellow-accent);
-            font-weight: 800;
-            font-size: 0.82rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 14px;
-        }
-
-        .hero h1 {
-            font-family: 'Merriweather', serif;
-            font-size: clamp(1.75rem, 4vw, 2.55rem);
-            line-height: 1.25;
-            font-weight: 900;
-            color: #FFFFFF;
-            margin-bottom: 18px;
-        }
-
-        .hero h1 mark {
-            background: rgba(234, 179, 8, 0.18);
-            color: var(--yellow-accent);
-            padding: 0 6px;
-            border-radius: 4px;
-        }
-
-        .hero-sub {
-            font-size: 1.08rem;
-            color: #CBD5E1;
-            max-width: 680px;
-            margin: 0 auto 28px;
-        }
-
-        /* Mockup / Capa do Dossiê */
-        .dossier-showcase {
-            background: linear-gradient(145deg, #161F33 0%, #0D1322 100%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 16px;
-            padding: 28px;
-            margin: 0 auto 32px;
-            display: grid;
-            grid-template-columns: 1fr 1.35fr;
-            gap: 28px;
-            align-items: center;
-            text-align: left;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-        }
-
-        .book-cover {
-            background: linear-gradient(160deg, #064E3B 0%, #022C22 100%);
-            border: 2px solid var(--yellow-accent);
-            border-radius: 10px;
-            padding: 24px 18px;
-            aspect-ratio: 3 / 4;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: -10px 12px 25px rgba(0, 0, 0, 0.6);
-            position: relative;
-        }
-
-        .book-stamp {
-            font-size: 0.65rem;
-            font-weight: 800;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--yellow-accent);
-            border-bottom: 1px solid rgba(234, 179, 8, 0.3);
-            padding-bottom: 8px;
-        }
-
-        .book-title {
-            font-family: 'Merriweather', serif;
-            font-size: 1.25rem;
-            line-height: 1.25;
-            font-weight: 900;
-            color: #FFFFFF;
-            margin: 12px 0;
-        }
-
-        .book-subtitle {
-            font-size: 0.78rem;
-            color: #D1FAE5;
-            line-height: 1.4;
-        }
-
-        .book-footer {
-            font-size: 0.68rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #A7F3D0;
-            letter-spacing: 0.06em;
-        }
-
-        .showcase-details h3 {
-            font-size: 1.25rem;
-            color: #FFFFFF;
-            margin-bottom: 14px;
-        }
-
-        .check-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .check-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            font-size: 0.95rem;
-            color: #E2E8F0;
-        }
-
-        .check-icon {
-            color: var(--green-primary);
-            font-weight: 900;
-            font-size: 1.1rem;
-            line-height: 1.3;
-        }
-
-        /* Botão Principal CTA */
-        .cta-primary {
-            display: inline-block;
-            width: 100%;
-            max-width: 520px;
-            background: var(--green-primary);
-            color: #FFFFFF;
-            text-decoration: none;
-            font-weight: 900;
-            font-size: 1.08rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding: 18px 28px;
-            border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(22, 163, 74, 0.45);
-            transition: transform 0.15s ease, background 0.2s ease;
-        }
-
-        .cta-primary:hover {
-            background: var(--green-hover);
-            transform: translateY(-2px);
-        }
-
-        .cta-subtext {
-            display: block;
-            font-size: 0.78rem;
-            color: #94A3B8;
-            margin-top: 10px;
-        }
-
-        /* Seção Editorial / Argumentação */
-        .editorial-section {
-            background: var(--bg-light);
-            color: var(--text-dark);
-            padding: 56px 0;
-        }
-
-        .editorial-section h2 {
-            font-family: 'Merriweather', serif;
-            font-size: 1.75rem;
-            line-height: 1.3;
-            margin-bottom: 20px;
-            color: #0F172A;
-        }
-
-        .editorial-section p {
-            font-size: 1.04rem;
-            color: #334155;
-            margin-bottom: 18px;
-        }
-
-        .quote-box {
-            background: #FFFFFF;
-            border-left: 4px solid #16A34A;
-            padding: 20px 24px;
-            margin: 28px 0;
-            border-radius: 0 10px 10px 0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            font-weight: 600;
-            color: #1E293B;
-        }
-
-        /* Módulos / Capítulos do Dossiê */
-        .chapters-section {
-            padding: 56px 0;
-            background: var(--bg-dark);
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 36px;
-        }
-
-        .section-title h2 {
-            font-family: 'Merriweather', serif;
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-        }
-
-        .section-title p {
-            color: var(--text-muted);
-        }
-
-        .chapters-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 18px;
-        }
-
-        .chapter-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 22px;
-        }
-
-        .chapter-num {
-            font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: var(--yellow-accent);
-            letter-spacing: 0.08em;
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .chapter-card h3 {
-            font-size: 1.08rem;
-            margin-bottom: 10px;
-            color: #FFFFFF;
-        }
-
-        .chapter-card p {
-            font-size: 0.9rem;
-            color: #94A3B8;
-        }
-
-        /* Bloco de Oferta e Ancoragem */
-        .offer-section {
-            padding: 60px 0;
-            background: linear-gradient(180deg, #0A0E17 0%, #111827 100%);
-        }
-
-        .offer-box {
-            background: #161F33;
-            border: 2px solid var(--yellow-accent);
-            border-radius: 18px;
-            padding: 36px 28px;
-            max-width: 600px;
-            margin: 0 auto;
-            text-align: center;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
-        }
-
-        .offer-tag {
-            background: var(--yellow-accent);
-            color: #0F172A;
-            font-weight: 900;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            padding: 5px 14px;
-            border-radius: 999px;
-            display: inline-block;
-            margin-bottom: 16px;
-        }
-
-        .offer-box h2 {
-            font-family: 'Merriweather', serif;
-            font-size: 1.65rem;
-            margin-bottom: 12px;
-        }
-
-        .offer-items {
-            text-align: left;
-            background: rgba(15, 23, 42, 0.6);
-            padding: 20px;
-            border-radius: 12px;
-            margin: 22px 0;
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .offer-items li {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.92rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            padding-bottom: 8px;
-        }
-
-        .offer-items li:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .item-price {
-            color: #94A3B8;
-            text-decoration: line-through;
-            font-size: 0.85rem;
-        }
-
-        .price-anchor {
-            font-size: 0.95rem;
-            color: #94A3B8;
-            margin-bottom: 4px;
-        }
-
-        .price-anchor span {
-            text-decoration: line-through;
-            color: #EF4444;
-        }
-
-        .price-main {
-            font-size: 2.8rem;
-            font-weight: 900;
-            color: #FFFFFF;
-            line-height: 1.1;
-            margin-bottom: 6px;
-        }
-
-        .price-main small {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--green-primary);
-        }
-
-        .price-installments {
-            font-size: 0.88rem;
-            color: #CBD5E1;
-            margin-bottom: 24px;
-        }
-
-        /* Garantia */
-        .guarantee-bar {
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-subtle);
-            font-size: 0.84rem;
-            color: #94A3B8;
-        }
-
-        .guarantee-bar strong {
-            color: #FFFFFF;
-        }
-
-        /* Footer */
-        footer {
-            background: #05080F;
-            padding: 32px 20px;
-            text-align: center;
-            font-size: 0.78rem;
-            color: #64748B;
-            border-top: 1px solid var(--border-subtle);
-        }
-
-        @media (max-width: 680px) {
-            .dossier-showcase {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .book-cover {
-                max-width: 240px;
-                margin: 0 auto;
-            }
-            .check-list {
-                text-align: left;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acervo Patriota — O Dossiê Histórico do Governo Bolsonaro (2018–2026)</title>
+  <meta name="description" content="O registro documental completo das entregas, números oficiais e da linha do tempo histórica do Presidente Jair Bolsonaro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0A2240;
+      --navy-dark: #061529;
+      --green: #006633;
+      --green-hover: #004D26;
+      --gold: #B48A28;
+      --gold-light: #FBF7EC;
+      --bg-page: #F6F7F9;
+      --bg-white: #FFFFFF;
+      --text-main: #1A202C;
+      --text-muted: #4A5568;
+      --border: #CBD5E0;
+      --red-alert: #9B2C2C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Merriweather', Georgia, serif;
+      color: var(--navy);
+      line-height: 1.28;
+    }
+
+    /* Barra Superior Institucional */
+    .top-bar {
+      background-color: var(--navy-dark);
+      color: #E2E8F0;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .top-bar span {
+      color: #F6E05E;
+    }
+
+    /* Cabeçalho Estilo Jornal / Portal Histórico */
+    header {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .flag-badge {
+      display: flex;
+      width: 34px;
+      height: 24px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid #CBD5E0;
+      flex-shrink: 0;
+    }
+
+    .flag-green { background: #006633; width: 50%; }
+    .flag-yellow { background: #EAB308; width: 50%; }
+
+    .brand-title {
+      font-family: 'Merriweather', serif;
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--navy);
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .doc-code {
+      background: var(--gold-light);
+      border: 1px solid var(--gold);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Container Principal */
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+
+    /* Hero Editorial */
+    .hero {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      padding: 40px 36px;
+      border-radius: 4px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      margin-bottom: 36px;
+    }
+
+    .kicker {
+      display: inline-block;
+      color: var(--red-alert);
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--red-alert);
+      padding-bottom: 2px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      margin-bottom: 18px;
+      color: var(--navy-dark);
+    }
+
+    .hero-lead {
+      font-size: 20px;
+      color: #2D3748;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    /* Vitrine do Dossiê */
+    .dossier-showcase {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      align-items: center;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 28px;
+      border-radius: 4px;
+    }
+
+    .book-cover {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #FFFFFF;
+      padding: 28px 22px;
+      border-radius: 3px;
+      border-left: 8px solid var(--gold);
+      box-shadow: 0 10px 25px rgba(10, 34, 64, 0.22);
+      text-align: left;
+    }
+
+    .book-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #F6E05E;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .book-cover h3 {
+      color: #FFFFFF;
+      font-size: 21px;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .book-divider {
+      height: 2px;
+      width: 48px;
+      background: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .book-cover p {
+      font-size: 14px;
+      color: #CBD5E0;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .book-footer {
+      font-size: 12px;
+      color: #E2E8F0;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 10px;
+      font-weight: 600;
+    }
+
+    .showcase-list h3 {
+      font-size: 21px;
+      margin-bottom: 16px;
+    }
+
+    .check-list {
+      list-style: none;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 14px;
+      font-size: 17px;
+      color: var(--text-main);
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--green);
+      font-weight: 900;
+      font-size: 19px;
+    }
+
+    /* Botão Principal */
+    .btn-cta {
+      display: inline-block;
+      width: 100%;
+      background-color: var(--green);
+      color: #FFFFFF;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 19px;
+      padding: 18px 24px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 102, 51, 0.25);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-cta:hover {
+      background-color: var(--green-hover);
+    }
+
+    /* Secção Editorial / Manifesto Patriota */
+    .editorial-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      padding: 40px 36px;
+      border-radius: 4px;
+      margin-bottom: 36px;
+    }
+
+    .editorial-box h2 {
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    .editorial-box p {
+      margin-bottom: 18px;
+      font-size: 18px;
+      color: #2D3748;
+    }
+
+    .quote-call {
+      background: var(--gold-light);
+      border-left: 5px solid var(--gold);
+      padding: 20px 24px;
+      margin: 24px 0;
+      font-family: 'Merriweather', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--navy-dark);
+    }
+
+    /* Sumário Técnico (4 Pilares) */
+    .section-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .pillar-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      padding: 26px;
+      border-radius: 4px;
+    }
+
+    .pillar-card.bonus {
+      border-top-color: var(--green);
+      background: #F4FBF7;
+    }
+
+    .pillar-num {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold);
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .pillar-card.bonus .pillar-num {
+      color: var(--green);
+    }
+
+    .pillar-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .pillar-card p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Caixa Única de Oferta e Apoio à Causa */
+    .offer-box {
+      background: var(--bg-white);
+      border: 2px solid var(--navy);
+      border-radius: 4px;
+      padding: 40px 36px;
+      box-shadow: 0 8px 24px rgba(10, 34, 64, 0.08);
+      margin-bottom: 40px;
+    }
+
+    .offer-header {
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+    }
+
+    .offer-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+    }
+
+    .offer-header h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .offer-header p {
+      color: var(--text-muted);
+      font-size: 17px;
+    }
+
+    .deliverables-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 28px;
+    }
+
+    .deliverables-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 17px;
+    }
+
+    .deliverables-table td.price-old {
+      text-align: right;
+      color: #718096;
+      text-decoration: line-through;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .price-block {
+      text-align: center;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 24px;
+      border-radius: 4px;
+      margin-bottom: 24px;
+    }
+
+    .price-from {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .price-from span {
+      text-decoration: line-through;
+      color: var(--red-alert);
+      font-weight: 700;
+    }
+
+    .price-main {
+      font-family: 'Merriweather', serif;
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
+    .price-main small {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .price-note {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .guarantee-box {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #E2E8F0;
+      text-align: center;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .guarantee-box strong {
+      color: var(--navy);
+    }
+
+    /* Rodapé */
+    footer {
+      background: var(--navy-dark);
+      color: #CBD5E0;
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 14px;
+    }
+
+    footer p {
+      max-width: 720px;
+      margin: 0 auto 8px auto;
+    }
+
+    /* Modal / Portaria Obrigatória de Acesso */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 21, 41, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-overlay.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 4px;
+      border-top: 6px solid var(--green);
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--green);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .modal-card h2 {
+      font-size: 23px;
+      margin-bottom: 12px;
+      color: var(--navy-dark);
+    }
+
+    .modal-card p {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 17px;
+      border: 1px solid #A0AEC0;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(10, 34, 64, 0.12);
+    }
+
+    .privacy-note {
+      font-size: 13px;
+      color: #4A5568;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .hero, .editorial-box, .offer-box {
+        padding: 26px 20px;
+      }
+      .hero h1 {
+        font-size: 25px;
+      }
+      .dossier-showcase {
+        grid-template-columns: 1fr;
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+      .price-main {
+        font-size: 38px;
+      }
+    }
+  </style>
 </head>
 <body class="modal-open">
 
-    <!-- =========================================================
-         CAMADA 1: POP-UP DE SEGURANÇA E CAPTURA DE BACKUP
-         ========================================================= -->
-    <div id="leadGate" class="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-        <div class="gate-modal">
-            <div class="gate-badge">
-                <span class="pulse-dot"></span>
-                Acesso Monitorado • Cópia de Segurança
-            </div>
-            <h2 id="gateTitle">Antes de liberar o Dossiê, registre seu <span>Contato de Backup</span></h2>
-            <p>Por segurança contra quedas de link e restrições nas redes, enviamos uma cópia direta do acesso no seu WhatsApp e E-mail antes de abrir o arquivo completo.</p>
-            
-            <form id="leadForm" class="gate-form">
-                <div class="form-group">
-                    <label for="leadName">Seu Primeiro Nome</label>
-                    <input type="text" id="leadName" name="name" placeholder="Ex: Carlos" required>
-                </div>
-                <div class="form-group">
-                    <label for="leadWhatsapp">Seu WhatsApp (com DDD)</label>
-                    <input type="tel" id="leadWhatsapp" name="whatsapp" placeholder="(11) 99999-9999" required>
-                </div>
-                <div class="form-group">
-                    <label for="leadEmail">Seu Melhor E-mail</label>
-                    <input type="email" id="leadEmail" name="email" placeholder="seuemail@exemplo.com" required>
-                </div>
-                <button type="submit" class="gate-btn">Liberar Acesso ao Arquivo Agora &rarr;</button>
-            </form>
-
-            <div class="gate-privacy">
-                &#128274; Seus dados são 100% criptografados e livres de spam.
-            </div>
+  <!-- Portaria Obrigatória de Captura -->
+  <div id="gateModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <span class="modal-kicker">🔒 Arquivo Independente • Acesso Protegido</span>
+      <h2 id="modalTitle">Identifique-se para Liberar o Dossiê Histórico</h2>
+      <p>Para proteger este acervo contra derrubadas e garantir o envio da cópia de segurança no seu WhatsApp e E-mail, preencha os dados abaixo:</p>
+      <form id="leadForm">
+        <div class="form-group">
+          <label for="leadName">Seu Nome Completo</label>
+          <input type="text" id="leadName" name="name" placeholder="Ex: Carlos Eduardo Silva" required />
         </div>
+        <div class="form-group">
+          <label for="leadWhatsapp">Seu WhatsApp (com DDD)</label>
+          <input type="tel" id="leadWhatsapp" name="whatsapp" placeholder="(11) 99999-9999" required />
+        </div>
+        <div class="form-group">
+          <label for="leadEmail">Seu Melhor E-mail</label>
+          <input type="email" id="leadEmail" name="email" placeholder="seuemail@exemplo.com.br" required />
+        </div>
+        <button type="submit" class="btn-cta">Liberar Acesso ao Arquivo →</button>
+      </form>
+      <p class="privacy-note">🛡️ Seus dados são criptografados e jamais serão compartilhados com terceiros.</p>
+    </div>
+  </div>
+
+  <!-- Barra Superior -->
+  <div class="top-bar">
+    <span>EDIÇÃO DOCUMENTAL INDEPENDENTE</span> • REGISTRO HISTÓRICO DO GOVERNO BOLSONARO (2018–2026)
+  </div>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="flag-badge" aria-hidden="true">
+          <div class="flag-green"></div>
+          <div class="flag-yellow"></div>
+        </div>
+        <div>
+          <div class="brand-title">ACERVO PATRIOTA</div>
+          <div class="brand-sub">Memória, Fatos e Documentação Política</div>
+        </div>
+      </div>
+      <div class="doc-code">Arquivo Histórico Nº 01/2026</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Secção Principal (Hero) -->
+    <section class="hero">
+      <span class="kicker">Dever Cívico e Preservação Histórica</span>
+      <h1>Eles Tentam Apagar o Legado de Jair Bolsonaro. Nós Reunimos Todas as Provas em Um Único Dossiê.</h1>
+      <p class="hero-lead">
+        Tenha no seu celular os números oficiais da economia, as grandes obras entregues, a redução de impostos e a cronologia completa da perseguição política — organizados com fontes oficiais para você defender a verdade em qualquer debate.
+      </p>
+
+      <div class="dossier-showcase">
+        <div class="book-cover">
+          <span class="book-tag">Edição Integral • PDF</span>
+          <h3>O Dossiê que Tentaram Apagar: O Legado Real</h3>
+          <div class="book-divider"></div>
+          <p>Compilação técnica de indicadores econômicos, infraestrutura, segurança pública e linha do tempo institucional (2018–2026).</p>
+          <div class="book-footer">ACERVO PATRIOTA • CONSULTA RÁPIDA</div>
+        </div>
+
+        <div class="showcase-list">
+          <h3>O que este arquivo coloca nas suas mãos:</h3>
+          <ul class="check-list">
+            <li><strong>Arsenal de Argumentos Técnicos:</strong> Dados do Banco Central, superávit das estatais, obras da transposição e redução de impostos para rebater narrativas falsas na hora.</li>
+            <li><strong>Pronto para Compartilhar no WhatsApp:</strong> Resumos diretos com datas e fontes para enviar nos grupos da família, da igreja e do trabalho.</li>
+            <li><strong>Cronologia Documentada (2018–2026):</strong> O passo a passo das decisões, inquéritos, censura prévia e a reação pacífica do povo brasileiro nas ruas.</li>
+          </ul>
+          <a href="#oferta" class="btn-cta">Baixar o Dossiê Completo Agora →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manifesto / Chamado à Militância -->
+    <section class="editorial-box">
+      <h2>Por que todo patriota precisa guardar este registro hoje?</h2>
+      <p>
+        Nos últimos anos, assistimos a uma tentativa coordenada de reescrever a história recente do Brasil. Reportagens sumiram de portais, vídeos foram removidos das redes sociais e os resultados concretos do governo do Presidente Jair Bolsonaro foram soterrados por narrativas repetidas à exaustão.
+      </p>
+      <p>
+        Quando você entra em uma conversa para defender o Brasil, a família e o legado construído entre 2019 e 2022, não basta ter convicção — <strong>é preciso ter o número exato, a data e a fonte oficial na palma da mão</strong>.
+      </p>
+      <div class="quote-call">
+        "Um povo que não guarda os registros da sua própria história fica refém da versão contada por aqueles que querem calá-lo."
+      </div>
+      <p>
+        Este dossiê foi preparado sem linguagem acadêmica complicada: é um documento direto ao ponto, feito para o cidadão brasileiro consultar em segundos, imprimir se desejar, e multiplicar a verdade todos os dias.
+      </p>
+    </section>
+
+    <!-- Estrutura Técnica do Material -->
+    <div class="section-title">
+      <h2>O Que Você Vai Encontrar Dentro do Dossiê</h2>
+      <p>Organizado em 4 módulos objetivos para leitura no celular ou computador</p>
     </div>
 
-    <!-- =========================================================
-         CAMADA 2: PÁGINA DE VENDAS PRINCIPAL
-         ========================================================= -->
-    <div class="top-ticker">
-        &#9888;&#65039; Edição Digital Independente • Disponível para download imediato enquanto estiver no ar
-    </div>
+    <section class="pillars-grid">
+      <div class="pillar-card">
+        <span class="pillar-num">Módulo 01 • Economia e Obras</span>
+        <h3>Os Números Reais do Governo Bolsonaro</h3>
+        <p>O balanço técnico das estatais que voltaram a dar lucro, a queda histórica do desemprego pós-pandemia, o corte de impostos federais sobre combustíveis e as grandes obras de infraestrutura entregues no Norte e Nordeste.</p>
+      </div>
 
-    <header class="portal-header">
-        <div class="header-inner">
-            <div class="brand-logo">
-                <span class="brand-flag"></span>
-                ACERVO PATRIOTA
-            </div>
-            <div class="header-tag">Arquivo Histórico</div>
-        </div>
-    </header>
+      <div class="pillar-card">
+        <span class="pillar-num">Módulo 02 • Bastidores Institucionais</span>
+        <h3>O Sistema Contra o Movimento</h3>
+        <p>A linha do tempo documentada das decisões judiciais, inquéritos, bloqueios de perfis, multas e o cerco institucional enfrentado pelo Presidente Bolsonaro e por parlamentares conservadores.</p>
+      </div>
 
-    <main>
-        <!-- HERO -->
-        <section class="hero">
-            <div class="container">
-                <span class="kicker">Documentação Histórica • 2018 – 2026</span>
-                <h1>Eles Tentam Reescrever os Fatos. Nós <mark>Documentamos Tudo</mark> em Um Único Arquivo.</h1>
-                <p class="hero-sub">Tenha em mãos a linha do tempo completa, os números oficiais ignorados pela grande mídia e os bastidores documentados dos anos que dividiram o Brasil — prontos para consultar e compartilhar em segundos.</p>
+      <div class="pillar-card">
+        <span class="pillar-num">Módulo 03 • Mobilização Nacional</span>
+        <h3>A Força das Ruas e a Família Brasileira</h3>
+        <p>O registro histórico das maiores manifestações cívicas e pacíficas do país — da Avenida Paulista a Copacabana — mostrando a dimensão real do movimento patriota no Brasil.</p>
+      </div>
 
-                <div class="dossier-showcase">
-                    <div class="book-cover">
-                        <div class="book-stamp">Acervo Patriota • Edição Integral</div>
-                        <div>
-                            <div class="book-title">O ARQUIVO QUE TENTARAM APAGAR</div>
-                            <div class="book-subtitle">Fatos, obras, números econômicos e a cronologia completa da perseguição ao movimento conservador no Brasil.</div>
-                        </div>
-                        <div class="book-footer">PDF + Caderno de Consulta Rápida</div>
-                    </div>
+      <div class="pillar-card bonus">
+        <span class="pillar-num">Bônus Exclusivo • Uso Diário</span>
+        <h3>Guia de Bolso: 25 Respostas para WhatsApp</h3>
+        <p>Cartilha esquematizada com as 25 perguntas e acusações mais comuns feitas pela oposição, acompanhadas da resposta curta com dados oficiais prontos para você copiar e colar.</p>
+      </div>
+    </section>
 
-                    <div class="showcase-details">
-                        <h3>O que você recebe imediatamente ao baixar:</h3>
-                        <ul class="check-list">
-                            <li>
-                                <span class="check-icon">&#10003;</span>
-                                <span><strong>Dossiê Completo (PDF):</strong> Leitura direta ao ponto, organizada por temas e datas para consulta no celular ou computador.</span>
-                            </li>
-                            <li>
-                                <span class="check-icon">&#10003;</span>
-                                <span><strong>Arsenal de Argumentos:</strong> Dados econômicos, obras entregues e comparativos oficiais para rebater narrativas em qualquer debate.</span>
-                            </li>
-                            <li>
-                                <span class="check-icon">&#10003;</span>
-                                <span><strong>Cronologia dos Bastidores:</strong> Os eventos, decisões e pressões institucionais registrados em ordem cronológica.</span>
-                            </li>
-                            <li>
-                                <span class="check-icon">&#10003;</span>
-                                <span><strong>Acesso Vitalício no Seu Dispositivo:</strong> Baixe e salve offline para nunca depender de links ou algoritmos.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+    <!-- Caixa Única de Oferta / Contribuição -->
+    <section id="oferta" class="offer-box">
+      <div class="offer-header">
+        <span class="offer-badge">Acesso Imediato • Edição Digital Completa</span>
+        <h2>Garanta Sua Cópia e Apoie o Acervo Independente</h2>
+        <p>Contribuição simbólica para manter o projeto no ar e multiplicar o alcance desta documentação.</p>
+      </div>
 
-                <a href="#oferta" class="cta-primary">Quero Baixar o Dossiê Completo Agora</a>
-                <span class="cta-subtext">&#128274; Compra 100% segura • Entrega automática via E-mail e WhatsApp</span>
-            </div>
-        </section>
+      <table class="deliverables-table">
+        <tr>
+          <td>📘 <strong>Dossiê Completo: O Legado Real (PDF em Alta Definição)</strong></td>
+          <td class="price-old">R$ 67,00</td>
+        </tr>
+        <tr>
+          <td>⚡ <strong>Bônus 1: Guia de Bolso — 25 Respostas Rápidas para WhatsApp</strong></td>
+          <td class="price-old">R$ 29,90</td>
+        </tr>
+        <tr>
+          <td>🗓️ <strong>Bônus 2: Linha do Tempo Ilustrada (2018–2026)</strong></td>
+          <td class="price-old">R$ 19,90</td>
+        </tr>
+      </table>
 
-        <!-- ARGUMENTAÇÃO EDITORIAL -->
-        <section class="editorial-section">
-            <div class="container">
-                <h2>Por que preservar este registro agora é uma questão de dever histórico?</h2>
-                <p>Nos últimos anos, vimos notícias desaparecerem de portais, vídeos serem removidos de plataformas e números oficiais serem soterrados por narrativas repetidas à exaustão.</p>
-                <p>Quando você tenta mostrar a verdade em uma conversa de família, no trabalho ou nos grupos de mensagens, muitas vezes falta ter o <strong>dado exato, a data e a fonte organizada</strong> na palma da mão.</p>
-                
-                <div class="quote-box">
-                    “Quem controla o registro do passado controla o futuro. Um povo que guarda suas próprias provas jamais é enganado duas vezes.”
-                </div>
+      <div class="price-block">
+        <div class="price-from">Valor total separado: <span>R$ 116,80</span></div>
+        <div class="price-main"><small>R$</small> 27,90</div>
+        <div class="price-note">Pagamento único via Pix (liberação imediata) ou Cartão de Crédito</div>
+      </div>
 
-                <p>Foi exatamente para resolver isso que reunimos este material: um compilado objetivo, sem enrolação acadêmica, feito para o cidadão comum ter clareza, memória e argumentos sólidos sempre à disposição.</p>
-            </div>
-        </section>
+      <!-- Substitua o href="#" pelo link do seu checkout (Kiwify, Hotmart, Kirvano, etc.) -->
+      <a href="#checkout" id="checkoutBtn" class="btn-cta">Garantir Minha Cópia por R$ 27,90 →</a>
 
-        <!-- CAPÍTULOS -->
-        <section class="chapters-section">
-            <div class="container">
-                <div class="section-title">
-                    <h2>O Que Você Vai Encontrar Dentro do Dossiê</h2>
-                    <p>Organizado em 4 pilares de consulta rápida</p>
-                </div>
+      <div class="guarantee-box">
+        🛡️ <strong>Garantia Incondicional de 7 Dias:</strong> Se você baixar o dossiê e achar que o material não entrega exatamente o que prometemos, devolvemos 100% do seu dinheiro sem burocracia.
+      </div>
+    </section>
 
-                <div class="chapters-grid">
-                    <div class="chapter-card">
-                        <span class="chapter-num">Parte 01</span>
-                        <h3>A Virada e os Números Reais</h3>
-                        <p>Os indicadores econômicos, redução de impostos, superávit das estatais e obras estruturantes concluídas que ficaram fora das manchetes.</p>
-                    </div>
-                    <div class="chapter-card">
-                        <span class="chapter-num">Parte 02</span>
-                        <h3>O Sistema Contra o Movimento</h3>
-                        <p>A linha do tempo das decisões, inquéritos, censura prévia e o cerco institucional documentado passo a passo.</p>
-                    </div>
-                    <div class="chapter-card">
-                        <span class="chapter-num">Parte 03</span>
-                        <h3>A Força das Ruas</h3>
-                        <p>Os registros históricos das maiores mobilizações pacíficas do país e o papel da família brasileira na defesa da liberdade.</p>
-                    </div>
-                    <div class="chapter-card">
-                        <span class="chapter-num">Bônus Exclusivo</span>
-                        <h3>Guia de Bolso: Respostas Rápidas</h3>
-                        <p>Resumo esquematizado com os 25 principais fatos e números para você copiar, colar e compartilhar no WhatsApp.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+  </main>
 
-        <!-- OFERTA -->
-        <section id="oferta" class="offer-section">
-            <div class="container">
-                <div class="offer-box">
-                    <span class="offer-tag">Acesso Imediato • Edição Digital</span>
-                    <h2>Garanta Sua Cópia do Acervo Patriota Hoje</h2>
-                    <p style="color: #CBD5E1; font-size: 0.92rem;">Valor simbólico para manter o projeto de documentação independente no ar.</p>
+  <footer>
+    <p><strong>ACERVO PATRIOTA</strong> — Iniciativa Independente de Documentação Histórica e Cívica.</p>
+    <p>Este material tem caráter estritamente informativo, histórico e documental. Todos os direitos reservados.</p>
+  </footer>
 
-                    <ul class="offer-items">
-                        <li>
-                            <span>&#128216; Dossiê Completo: O Arquivo que Tentaram Apagar (PDF)</span>
-                            <span class="item-price">R$ 67,00</span>
-                        </li>
-                        <li>
-                            <span>&#9889; Bônus 1: Guia de Bolso — 25 Fatos para WhatsApp</span>
-                            <span class="item-price">R$ 29,90</span>
-                        </li>
-                        <li>
-                            <span>&#128197; Bônus 2: Linha do Tempo Ilustrada (2018–2026)</span>
-                            <span class="item-price">R$ 19,90</span>
-                        </li>
-                    </ul>
+  <script>
+    (function () {
+      const gateModal = document.getElementById('gateModal');
+      const leadForm = document.getElementById('leadForm');
+      const checkoutBtn = document.getElementById('checkoutBtn');
 
-                    <div class="price-anchor">De <span>R$ 116,80</span> por apenas:</div>
-                    <div class="price-main"><small>R$</small> 27,90</div>
-                    <div class="price-installments">Pagamento único via Pix (liberação na hora) ou Cartão</div>
+      // Verifica se o visitante já preencheu a portaria anteriormente
+      const savedLead = localStorage.getItem('acervo_patriota_lead');
+      if (savedLead) {
+        gateModal.classList.add('hidden');
+        document.body.classList.remove('modal-open');
+      }
 
-                    <!-- SUBSTITUA O HREF ABAIXO PELO SEU LINK DE CHECKOUT (KIWIFY, CAKTO, HOTMART, ETC.) -->
-                    <a href="https://SEU-LINK-DE-CHECKOUT-AQUI.com" id="checkoutBtn" class="cta-primary">
-                        Baixar Agora por R$ 27,90 &rarr;
-                    </a>
+      // Máscara simples de WhatsApp para facilitar digitação do público mais velho
+      const phoneInput = document.getElementById('leadWhatsapp');
+      phoneInput.addEventListener('input', function (e) {
+        let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+        if (v.length > 6) {
+          v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+        } else if (v.length > 2) {
+          v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+        }
+        e.target.value = v;
+      });
 
-                    <div class="guarantee-bar">
-                        &#128737;&#65039; <strong>Garantia Incondicional de 7 Dias:</strong> Se você ler o material e achar que não vale cada centavo, devolvemos 100% do seu dinheiro sem perguntas.
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+      // Envio do formulário da portaria
+      leadForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const leadData = {
+          name: document.getElementById('leadName').value.trim(),
+          whatsapp: document.getElementById('leadWhatsapp').value.trim(),
+          email: document.getElementById('leadEmail').value.trim(),
+          timestamp: new Date().toISOString()
+        };
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Acervo Patriota • Publicação Editorial Independente. Todos os direitos reservados.</p>
-            <p style="margin-top: 6px;">Este site não possui vínculo oficial com partidos políticos ou plataformas externas.</p>
-        </div>
-    </footer>
+        localStorage.setItem('acervo_patriota_lead', JSON.stringify(leadData));
 
-    <script>
-        // =========================================================
-        // SCRIPT DE CONTROLE DO POP-UP E CAPTURA DE LEADS
-        // =========================================================
-        const leadGate = document.getElementById('leadGate');
-        const leadForm = document.getElementById('leadForm');
-        const whatsappInput = document.getElementById('leadWhatsapp');
-
-        // URL DO SEU WEBHOOK (Make, Zapier, n8n, ActiveCampaign, Brevo ou Google Sheets)
-        // Cole a URL do seu webhook abaixo para receber os leads automaticamente:
-        const WEBHOOK_URL = ""; 
-
-        // Verifica se o visitante já preencheu o formulário anteriormente neste navegador
-        if (localStorage.getItem('acervo_lead_liberado') === 'true') {
-            leadGate.classList.add('hidden');
-            document.body.classList.remove('modal-open');
+        // Ponto de integração para Webhook (n8n, Make, Zapier, ActiveCampaign, etc.)
+        const WEBHOOK_URL = ''; 
+        if (WEBHOOK_URL) {
+          fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(leadData)
+          }).catch(() => {});
         }
 
-        // Máscara simples para telefone/WhatsApp brasileiro
-        whatsappInput.addEventListener('input', function (e) {
-            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
-            e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
-        });
+        gateModal.classList.add('hidden');
+        document.body.classList.remove('modal-open');
+      });
 
-        // Envio do formulário do Pop-up
-        leadForm.addEventListener('submit', async function (e) {
-            e.preventDefault();
+      // Passa os dados do lead via UTM/parâmetros para o checkout (preenchimento automático)
+      checkoutBtn.addEventListener('click', function (e) {
+        const CHECKOUT_BASE_URL = ''; // Cole aqui a URL do seu checkout quando estiver pronta
+        if (!CHECKOUT_BASE_URL) return;
 
-            const btn = leadForm.querySelector('button');
-            btn.textContent = 'Liberando arquivo...';
-            btn.disabled = true;
-
-            const payload = {
-                nome: document.getElementById('leadName').value.trim(),
-                whatsapp: whatsappInput.value.trim(),
-                email: document.getElementById('leadEmail').value.trim(),
-                origem: window.location.href,
-                data: new Date().toISOString()
-            };
-
-            // Dispara para o Webhook se configurado
-            if (WEBHOOK_URL) {
-                try {
-                    await fetch(WEBHOOK_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                } catch (err) {
-                    console.warn('Webhook não respondeu, liberando página mesmo assim.');
-                }
-            }
-
-            // Salva no navegador para não travar o usuário se ele recarregar a página
-            localStorage.setItem('acervo_lead_liberado', 'true');
-            localStorage.setItem('acervo_lead_data', JSON.stringify(payload));
-
-            // Fecha o pop-up e libera a página de vendas
-            leadGate.classList.add('hidden');
-            document.body.classList.remove('modal-open');
-        });
-    </script>
+        e.preventDefault();
+        const stored = JSON.parse(localStorage.getItem('acervo_patriota_lead') || '{}');
+        const url = new URL(CHECKOUT_BASE_URL);
+        if (stored.name) url.searchParams.set('name', stored.name);
+        if (stored.email) url.searchParams.set('email', stored.email);
+        if (stored.whatsapp) url.searchParams.set('phone', stored.whatsapp.replace(/\D/g, ''));
+        window.location.href = url.toString();
+      });
+    })();
+  </script>
 </body>
 </html>
