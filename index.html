@@ -125,8 +125,10 @@
         .pcr{font-size:20px;font-weight:600;color:var(--gold)}.pcv{font-family:'Playfair Display',serif;font-size:54px;font-weight:800;color:var(--gold);line-height:1}.pcc{font-size:20px;font-weight:600;color:var(--gold)}
         .pi{font-size:13px;color:var(--t3);margin-top:6px}
         .symbolic{margin:16px 0 24px;padding:14px 20px;border:1px solid var(--bg-gold);border-radius:10px;background:var(--gold-bg)}.symbolic p{font-size:14px;color:var(--t2);line-height:1.6;margin:0}.symbolic p strong{color:var(--gold)}
-        .cta{display:inline-block;padding:16px 40px;background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l));border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0A1A0F;cursor:pointer;transition:all .3s;text-decoration:none}
-        .cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--sh);color:#0A1A0F}.cta-full{width:100%;padding:18px;font-size:16px}
+        .cta{display:inline-block;padding:16px 40px;background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l));border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0A1A0F;cursor:pointer;transition:all .3s;text-decoration:none;animation:ctaPulse 2s ease-in-out infinite}
+        .cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--sh);color:#0A1A0F;animation:none}.cta-full{width:100%;padding:18px;font-size:16px}
+        @keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(200,168,78,.4)}50%{box-shadow:0 0 0 10px rgba(200,168,78,0)}}
+        .hc.v{animation:ctaPulse 2s ease-in-out infinite}
         .og{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:13px;color:var(--t3)}.pm{margin-top:16px;font-size:12px;color:var(--t3)}
         .faq{background:var(--bg2);border-top:1px solid var(--bg-green)}.fl{margin-top:24px}.fi{border-bottom:1px solid var(--bg-green)}
         .fq{width:100%;padding:18px 0;background:none;border:none;text-align:left;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;color:var(--t1);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;transition:color .3s}.fq:hover{color:var(--gold)}
