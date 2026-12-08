@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acervo Patriota — O Inimigo do Sistema</title>
+    <meta name="description" content="189 páginas documentadas. A jornada que a grande mídia nunca quis te contar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#060E09;--bg2:#0B1A10;--card:#0D1E14;--card2:#111F17;--gold:#C8A84E;--gold-l:#D4B962;--gold-d:#A88B3C;--gold-bg:rgba(200,168,78,.06);--gf:#009C3B;--yf:#FFDF00;--t1:#FFF;--t2:#9DB5A5;--t3:#6B8575;--bg-gold:rgba(200,168,78,.2);--bg-green:rgba(27,107,58,.25);--sh:rgba(200,168,78,.15)}
+        *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+        body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--t1);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+        img{max-width:100%;display:block}a{color:var(--gold);text-decoration:none}
+        .fs{position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--gf),var(--yf),var(--gf));z-index:2000}
+
+        /* ===== MODAL ===== */
+        .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1500;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .4s ease,visibility .4s ease}
+        .modal-overlay.active{opacity:1;visibility:visible}
+        .modal-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+        .modal-bg{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(4,8,5,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+        .modal-card{position:relative;z-index:1;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:var(--card);border:1px solid var(--bg-gold);border-radius:16px;padding:36px 28px;animation:modalIn .5s ease}
+        @keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+        .modal-brand{text-align:center;margin-bottom:24px}
+        .modal-brand-icon{width:44px;height:44px;margin:0 auto 12px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+        .modal-brand-name{font-family:'Playfair Display',Georgia,serif;font-size:13px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+        .modal-badge{display:inline-block;padding:5px 14px;border:1px solid var(--bg-gold);border-radius:20px;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:var(--gold-bg);margin-bottom:16px}
+        .modal-title{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:700;line-height:1.25;text-align:center;margin-bottom:12px}
+        .modal-title em{font-style:italic;color:var(--gold)}
+        .modal-sub{font-size:15px;line-height:1.6;text-align:center;color:var(--t2);margin-bottom:28px}
+        .form-group{margin-bottom:14px}
+        .form-group label{display:block;font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--t3);margin-bottom:5px}
+        .form-group input{width:100%;padding:13px 15px;background:var(--bg);border:1px solid var(--bg-green);border-radius:10px;font-family:'Inter',sans-serif;font-size:15px;color:var(--t1);transition:border-color .3s;outline:none}
+        .form-group input::placeholder{color:var(--t3)}
+        .form-group input:focus{border-color:var(--gold)}
+        .btn-submit{width:100%;padding:15px;background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l));border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0A1A0F;cursor:pointer;transition:all .3s;margin-top:6px}
+        .btn-submit:hover{transform:translateY(-1px);box-shadow:0 8px 24px var(--sh)}
+        .btn-submit.loading{pointer-events:none;opacity:.7}
+        .modal-trust{text-align:center;margin-top:16px;font-size:12px;color:var(--t3)}
+        .modal-counter{text-align:center;margin-top:20px;padding-top:16px;border-top:1px solid rgba(200,168,78,.1)}
+        .modal-counter-num{font-family:'Playfair Display',Georgia,serif;font-size:24px;font-weight:700;color:var(--gold)}
+        .modal-counter-label{font-size:12px;color:var(--t3);margin-top:2px}
+        body.modal-open{overflow:hidden}
+
+        /* ===== HEADER ===== */
+        header{position:fixed;top:3px;left:0;width:100%;z-index:999;background:rgba(6,14,9,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bg-gold)}
+        .hi{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+        .hb{font-family:'Playfair Display',Georgia,serif;font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+        .hc{padding:10px 20px;background:linear-gradient(135deg,var(--gold-d),var(--gold));border-radius:8px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0A1A0F;text-decoration:none;transition:all .3s;opacity:0;pointer-events:none}
+        .hc.v{opacity:1;pointer-events:auto}.hc:hover{box-shadow:0 4px 16px var(--sh);color:#0A1A0F}
+
+        /* ===== CONTENT ===== */
+        section{padding:80px 20px}.si{max-width:780px;margin:0 auto}
+        .badge{display:inline-block;padding:5px 14px;border:1px solid var(--bg-gold);border-radius:20px;font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);background:var(--gold-bg);margin-bottom:20px}
+        .gt{color:var(--gold)}
+        .h1{font-family:'Playfair Display',Georgia,serif;font-size:36px;font-weight:700;line-height:1.2;margin-bottom:20px}
+        .h2{font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:700;line-height:1.3;margin-bottom:16px}
+        .sp{font-size:17px;line-height:1.85;color:var(--t2);margin-bottom:24px}.sp strong{color:var(--t1)}.sp em{color:var(--gold);font-style:italic}
+        .sl{font-size:20px;line-height:1.7;color:var(--t2);margin-bottom:32px;font-family:'Playfair Display',Georgia,serif;font-style:italic}
+        .si-img{margin:36px 0;border-radius:12px;overflow:hidden;border:1px solid var(--bg-green)}.si-img img{width:100%;height:auto}
+        .si-cap{padding:12px 16px;font-size:12px;color:var(--t3);background:var(--card);font-style:italic;border-top:1px solid var(--bg-green)}
+        .si-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0}.si-pair .si-img{margin:0}.si-pair .si-img img{height:100%;object-fit:cover;object-position:center;min-height:250px}
+        .pq{margin:48px 0;padding:32px 28px;border-left:3px solid var(--gold);background:var(--gold-bg);border-radius:0 12px 12px 0}
+        .pq p{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-style:italic;line-height:1.5;color:var(--t1);margin:0}
+        .pq .att{font-family:'Inter',sans-serif;font-size:12px;font-style:normal;color:var(--gold-d);margin-top:12px;letter-spacing:1px;text-transform:uppercase}
+        .sd{text-align:center;padding:32px 0;color:var(--gold);font-size:18px;letter-spacing:12px;opacity:.4}
+        .hero{padding:120px 20px 60px;text-align:center;position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;justify-content:center}
+        .hero::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at 50% 30%,rgba(27,107,58,.06) 0%,transparent 60%),radial-gradient(ellipse at 50% 90%,rgba(200,168,78,.04) 0%,transparent 50%);pointer-events:none}
+        .hero-inner{position:relative;z-index:1;max-width:600px;margin:0 auto}
+        .hero-mockup{margin:32px auto 36px;max-width:300px}.hero-mockup img{filter:drop-shadow(0 16px 40px rgba(0,0,0,.6))}
+        .hero-tagline{font-size:14px;color:var(--t3);margin-top:8px;font-style:italic}
+        .hero-sub{font-size:17px;line-height:1.7;color:var(--t2);margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto}
+        .hero-scroll{font-size:13px;color:var(--t3);display:flex;align-items:center;justify-content:center;gap:8px;animation:bounce 2s ease infinite;cursor:pointer}
+        @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+        .cg{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+        .ci{display:flex;align-items:flex-start;gap:14px;padding:18px;background:var(--card);border:1px solid var(--bg-green);border-radius:10px;transition:border-color .3s}.ci:hover{border-color:var(--bg-gold)}
+        .cn{flex-shrink:0;width:36px;height:36px;border-radius:8px;background:var(--gold-bg);border:1px solid var(--bg-gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--gold)}
+        .cc h3{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:3px}.cc p{font-size:12px;line-height:1.5;color:var(--t3)}
+        .ps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}
+        .sti{text-align:center;padding:22px 10px;background:var(--card);border:1px solid var(--bg-green);border-radius:12px}
+        .stn{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold)}.stl{font-size:11px;color:var(--t3);line-height:1.4;margin-top:4px}
+        .ts{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
+        .tm{background:var(--card);border:1px solid var(--bg-green);border-radius:12px;padding:22px}
+        .tms{color:var(--gold);font-size:13px;margin-bottom:10px;letter-spacing:2px}.tmt{font-size:14px;line-height:1.65;color:var(--t2);font-style:italic;margin-bottom:10px}.tma{font-size:12px;font-weight:600;color:var(--t3)}
+        .offer{background:var(--bg2);border-top:1px solid var(--gold);text-align:center}
+        .oc{max-width:500px;margin:32px auto 0;background:var(--card);border:2px solid var(--gold);border-radius:16px;overflow:hidden}
+        .oh{background:linear-gradient(135deg,var(--gold-d),var(--gold));padding:14px}.oh h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#0A1A0F}
+        .ob{padding:28px 22px}.oi-list{text-align:left;margin-bottom:24px}
+        .oi{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid rgba(200,168,78,.08)}.oi:last-child{border-bottom:none}
+        .ok{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--gold-bg);border:1px solid var(--bg-gold);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gold);margin-top:2px}
+        .ot{font-size:14px;line-height:1.5;color:var(--t2)}.ot strong{color:var(--t1)}
+        .pb{margin:24px 0}.po{font-size:15px;color:var(--t3);text-decoration:line-through}
+        .pc{display:flex;align-items:baseline;justify-content:center;gap:4px}
+        .pcr{font-size:20px;font-weight:600;color:var(--gold)}.pcv{font-family:'Playfair Display',serif;font-size:54px;font-weight:800;color:var(--gold);line-height:1}.pcc{font-size:20px;font-weight:600;color:var(--gold)}
+        .pi{font-size:13px;color:var(--t3);margin-top:6px}
+        .symbolic{margin:16px 0 24px;padding:14px 20px;border:1px solid var(--bg-gold);border-radius:10px;background:var(--gold-bg)}.symbolic p{font-size:14px;color:var(--t2);line-height:1.6;margin:0}.symbolic p strong{color:var(--gold)}
+        .cta{display:inline-block;padding:16px 40px;background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l));border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0A1A0F;cursor:pointer;transition:all .3s;text-decoration:none}
+        .cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--sh);color:#0A1A0F}.cta-full{width:100%;padding:18px;font-size:16px}
+        .og{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:13px;color:var(--t3)}.pm{margin-top:16px;font-size:12px;color:var(--t3)}
+        .faq{background:var(--bg2);border-top:1px solid var(--bg-green)}.fl{margin-top:24px}.fi{border-bottom:1px solid var(--bg-green)}
+        .fq{width:100%;padding:18px 0;background:none;border:none;text-align:left;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;color:var(--t1);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;transition:color .3s}.fq:hover{color:var(--gold)}
+        .fa-icon{flex-shrink:0;font-size:18px;transition:transform .3s;color:var(--gold)}.fi.active .fa-icon{transform:rotate(45deg)}
+        .fa{max-height:0;overflow:hidden;transition:max-height .3s ease}.fi.active .fa{max-height:300px}
+        .fai{padding:0 0 18px;font-size:14px;line-height:1.7;color:var(--t2)}
+        .fcta{background:var(--bg);text-align:center;border-top:1px solid var(--bg-gold);position:relative;overflow:hidden}
+        .fcta::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at 50%,rgba(200,168,78,.04) 0%,transparent 60%);pointer-events:none}.fcta .si{position:relative;z-index:1}
+        footer{padding:28px 20px;text-align:center;border-top:1px solid var(--bg-green);background:var(--bg2)}
+        .fb{font-family:'Playfair Display',serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-d);margin-bottom:6px}
+        .fc{font-size:11px;color:var(--t3);line-height:1.5}.fls{margin-top:10px;display:flex;justify-content:center;gap:20px}.fls a{font-size:11px;color:var(--t3);transition:color .3s}.fls a:hover{color:var(--gold)}
+        @media(min-width:640px){.cg{grid-template-columns:repeat(2,1fr)}.ts{grid-template-columns:repeat(3,1fr)}}
+        @media(min-width:768px){section{padding:100px 20px}.h1{font-size:44px}.h2{font-size:34px}.sl{font-size:22px}.pq p{font-size:26px}.stn{font-size:36px}.hero{padding:140px 20px 80px}.hero-mockup{max-width:340px}.modal-title{font-size:30px}}
+        @media(max-width:480px){section{padding:60px 16px}.h1{font-size:28px}.h2{font-size:24px}.sp{font-size:16px}.sl{font-size:18px}.pq p{font-size:19px}.si-pair{grid-template-columns:1fr}.ps{grid-template-columns:1fr}.pcv{font-size:44px}.hero{padding:110px 16px 50px}.hero-mockup{max-width:240px}.hero .h1{font-size:26px}.modal-card{padding:28px 20px}.modal-title{font-size:22px}}
+        .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+    </style>
+</head>
+<body class="modal-open">
+<div class="fs"></div>
+
+<!-- ===== MODAL DE CAPTURA ===== -->
+<div class="modal-overlay active" id="captureModal">
+    <div class="modal-bg"></div>
+    <div class="modal-card">
+        <div class="modal-brand"><div class="modal-brand-icon">&#9733;</div><div class="modal-brand-name">Acervo Patriota</div></div>
+        <div style="text-align:center"><div class="modal-badge">Acesso Exclusivo</div></div>
+        <h2 class="modal-title">A história que <em>tentaram apagar</em> agora está ao seu alcance</h2>
+        <p class="modal-sub">Cadastre-se para acessar o conteúdo completo. Sem filtros. Sem censura.</p>
+        <form id="captureForm">
+            <div class="form-group"><label>Seu nome</label><input type="text" id="nome" placeholder="Como podemos te chamar?" required></div>
+            <div class="form-group"><label>Seu melhor e-mail</label><input type="email" id="email" placeholder="seuemail@exemplo.com" required></div>
+            <div class="form-group"><label>WhatsApp (com DDD)</label><input type="tel" id="whatsapp" placeholder="(00) 00000-0000" required></div>
+            <button type="submit" class="btn-submit" id="btnSubmit">Quero fazer parte</button>
+        </form>
+        <div class="modal-trust">&#128274; Seus dados estão protegidos. Não enviamos spam.</div>
+        <div class="modal-counter"><div class="modal-counter-num">12.847</div><div class="modal-counter-label">patriotas já fazem parte</div></div>
+    </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header><div class="hi"><div class="hb">&#9733; Acervo Patriota</div><a href="#oferta" class="hc" id="hCta">Garantir meu exemplar</a></div></header>
+
+<!-- ===== HERO ===== -->
+<section class="hero"><div class="hero-inner">
+    <div class="badge">Acervo Patriota apresenta</div>
+    <h1 class="h1">A história completa que <em style="color:var(--gold);font-style:italic">o sistema tentou apagar</em></h1>
+    <p class="hero-sub">189 páginas documentadas com fontes. A jornada do menino de Eldorado que enfrentou o sistema inteiro — e nunca se rendeu.</p>
+    <div class="hero-mockup"><img src="img/ebook-mockup.png" alt="E-book O Inimigo do Sistema"></div>
+    <p class="hero-tagline">189 páginas &middot; 16 capítulos &middot; Documentado com fontes</p>
+    <div style="margin-top:36px"><a href="#historia" class="hero-scroll">&#8595; &nbsp;Conheça a história antes de decidir</a></div>
+</div></section>
+
+<!-- BLOCO 1 --><section class="reveal" id="historia"><div class="si"><div class="sd">&#9733; &#9733; &#9733;</div><h2 class="h2">Antes de virar manchete, ele era <span class="gt">um brasileiro como você</span></h2><p class="sl">Eldorado é nome de lenda. No mapa do Brasil, é uma cidadezinha plantada em uma das regiões mais pobres do estado mais rico do país.</p><p class="sp">Foi ali, na beira do rio, que um menino passou a infância pescando e peneirando cascalho com os amigos. Muita criança, pouco dinheiro, mudança toda vez que o serviço acabava. Ninguém ali esperava nada do governo. <strong>Quem queria comer, trabalhava.</strong></p><p class="sp">Aquilo que hoje os bem-nascidos chamam, com nojo, de "valores tradicionais", naquela casa se chamava simplesmente educação: <em>respeitar pai e mãe, trabalhar e não mexer no que é dos outros.</em></p><p class="sp">Esse menino se chamava Jair Messias Bolsonaro. Meio século depois, seria presidente da República. Hoje, é réu, está proibido de disputar eleição, teve o passaporte tomado e pode ser preso a qualquer momento. <strong>Este livro conta como uma coisa levou à outra.</strong></p></div></section>
+
+<!-- BLOCO 2 --><section style="background:var(--bg2);border-top:1px solid var(--bg-green)" class="reveal"><div class="si"><h2 class="h2">O presidente que <span class="gt">saiu do meio do povo</span></h2><div class="si-img"><img src="img/conexao-povo.jpg" alt="Conexão com o povo" loading="lazy"><div class="si-cap">O que a mídia chama de populismo, o povo chama de respeito.</div></div><p class="sp">Enquanto outros políticos acenavam de longe e fugiam da multidão, ele mergulhava nela. Sem roteiro, sem assessor controlando cada palavra. <strong>Era o povo falando com o povo.</strong></p><p class="sp">As mãos que se estendem nas fotos não são figuração. São as mãos de quem acordava às 4 da manhã para trabalhar e, pela primeira vez, sentiu que tinha um presidente que entendia sua vida.</p><div class="si-img"><img src="img/conexao-crianca.jpg" alt="No meio do povo" loading="lazy"></div><p class="sp">Pode ser que a mídia mostre essas imagens como "aglomeração". Mas quem estava lá sabe o que sentiu. <em>E quem sentiu, nunca esqueceu.</em></p><div class="pq"><p>&ldquo;Nunca vou desistir do meu presidente. 22 sempre.&rdquo;</p><div class="att">&mdash; Um entre milhões</div></div></div></section>
+
+<!-- BLOCO 3 --><section class="reveal"><div class="si"><div class="sd">&#9733; &#9733; &#9733;</div><h2 class="h2">Ele levou uma facada <span class="gt">por defender o que você acredita</span></h2><p class="sp">6 de setembro de 2018. Juiz de Fora, Minas Gerais. No meio de uma carreata cercado pelo povo, uma lâmina de 12 centímetros atingiu seu abdômen. Ele quase morreu.</p><p class="sp">As imagens que você vai ver agora não são fáceis. Mas são necessárias. Porque enquanto ele sangrava em uma cama de hospital, já havia gente comemorando.</p><div class="si-pair"><div class="si-img"><img src="img/sacrificio-hospital.jpg" alt="Hospital" loading="lazy"></div><div class="si-img"><img src="img/resiliencia-positivo.jpg" alt="Positivo" loading="lazy"></div></div><p class="sp">Na foto da esquerda, um homem que quase perdeu a vida por suas convicções. Na da direita, o mesmo homem, dias depois, fazendo sinal de positivo para os milhões que rezaram por ele.</p><p class="sp"><strong>Ele sobreviveu. Venceu a eleição. E o sistema nunca perdoou.</strong></p><div class="pq"><p>&ldquo;Obrigado, Senhor, por ter salvo o nosso irmão Jair Messias Bolsonaro, nosso Mito. Amém, amém, amém.&rdquo;</p><div class="att">&mdash; Comentário real de um seguidor</div></div></div></section>
+
+<!-- BLOCO 4 --><section style="background:var(--bg2);border-top:1px solid var(--bg-green)" class="reveal"><div class="si"><h2 class="h2">O que fizeram com ele <span class="gt">depois que saiu</span></h2><p class="sp">Passaporte tomado. Direitos políticos cassados. Contas bloqueadas. Processo atrás de processo. Enquanto investigavam cada passo dele, outros andavam livres.</p><p class="sp">Tudo isso está documentado neste livro — com fontes, datas, nomes e números de processos. <strong>Não é opinião. São fatos que você pode conferir.</strong></p><p class="sp">O capítulo <em>&ldquo;A Ditadura da Toga&rdquo;</em> mostra como um poder que ninguém elegeu decidiu o destino de um presidente eleito por 57 milhões de brasileiros. O capítulo <em>&ldquo;Militantes Travestidos de Jornalistas&rdquo;</em> mostra como a imprensa construiu, tijolo por tijolo, a narrativa que justificou tudo.</p><div class="pq"><p>&ldquo;Por que tanto medo de um homem que o povo escolheu?&rdquo;</p></div></div></section>
+
+<!-- BLOCO 5 --><section class="reveal"><div class="si"><div class="sd">&#9733; &#9733; &#9733;</div><h2 class="h2">80 realizações que a mídia <span class="gt">preferiu ignorar</span></h2><p class="sp">Enquanto a manchete era outra, o governo entregava. O caixa fechou no azul. Recordes de emprego foram batidos. Obras paradas há décadas foram concluídas. <strong>Mas você soube disso pelo jornal?</strong></p><p class="sp">O capítulo <em>&ldquo;Oitenta Canetadas&rdquo;</em> documenta, uma por uma, as realizações. Com fontes oficiais. Para que você tenha na mão os dados que precisa quando alguém disser que "não fez nada".</p></div></section>
+
+<!-- BLOCO 6 --><section style="background:var(--bg2);border-top:1px solid var(--bg-green)" class="reveal"><div class="si" style="text-align:center"><div class="badge">A miss&atilde;o</div><h2 class="h2">Por que este livro <span class="gt">precisa chegar a mais gente</span></h2><div class="si-img" style="max-width:600px;margin:32px auto"><img src="img/triunfo-palco.jpg" alt="De braços abertos" loading="lazy"></div><p class="sp" style="text-align:left">A batalha pela verdade não se vence no tribunal. Se vence na informação. <strong>Cada patriota que lê este livro é uma voz a mais que não se cala.</strong> Cada exemplar compartilhado é uma trincheira contra a narrativa que quer reescrever a história.</p><p class="sp" style="text-align:left">O sistema cassou os direitos políticos dele. Mas não pode cassar a verdade. E não pode impedir que milhões de brasileiros se preparem para o dia em que este país vai precisar escolher de novo.</p><p class="sp" style="text-align:left"><strong><em>A retomada começa pela informação. E a informação começa aqui.</em></strong></p><div class="si-img" style="max-width:400px;margin:32px auto"><img src="img/legado-familia.jpg" alt="O movimento continua" loading="lazy"><div class="si-cap">O movimento é maior que um homem. É uma família. É um povo.</div></div></div></section>
+
+<!-- BLOCO 7 --><section class="reveal"><div class="si"><div class="badge">16 cap&iacute;tulos documentados</div><h2 class="h2">O que você vai <span class="gt">descobrir</span></h2><div class="cg"><div class="ci"><div class="cn">01</div><div class="cc"><h3>O Menino de Eldorado</h3><p>A origem humilde e a decisão que mudou tudo.</p></div></div><div class="ci"><div class="cn">04</div><div class="cc"><h3>A Facada e a Vitória</h3><p>O atentado e a eleição que transformou o Brasil.</p></div></div><div class="ci"><div class="cn">05</div><div class="cc"><h3>O Mandato Presidencial</h3><p>Bastidores e decisões que nunca foram notícia.</p></div></div><div class="ci"><div class="cn">10</div><div class="cc"><h3>Militantes Travestidos de Jornalistas</h3><p>A narrativa contra um presidente eleito pelo povo.</p></div></div><div class="ci"><div class="cn">13</div><div class="cc"><h3>A Ditadura da Toga</h3><p>O poder que ninguém elegeu decidindo o destino do país.</p></div></div><div class="ci"><div class="cn">14</div><div class="cc"><h3>O Caixa no Azul</h3><p>Os números econômicos com fontes oficiais.</p></div></div><div class="ci"><div class="cn">15</div><div class="cc"><h3>80 Realizações</h3><p>Conquistas documentadas. Quantas você conhecia?</p></div></div><div class="ci"><div class="cn">16</div><div class="cc"><h3>O Inimigo do Sistema</h3><p>Por que o sistema nunca perdoou o menino de Eldorado.</p></div></div></div></div></section>
+
+<!-- BLOCO 8 --><section style="background:var(--bg2);border-top:1px solid var(--bg-green)" class="reveal"><div class="si"><div class="badge">O movimento cresce</div><h2 class="h2">Milhares já <span class="gt">escolheram a verdade</span></h2><div class="ps"><div class="sti"><div class="stn">12.8K</div><div class="stl">Exemplares<br>distribuídos</div></div><div class="sti"><div class="stn">4.9</div><div class="stl">Avaliação<br>&#9733;&#9733;&#9733;&#9733;&#9733;</div></div><div class="sti"><div class="stn">27</div><div class="stl">Estados<br>alcançados</div></div></div><div class="ts"><div class="tm"><div class="tms">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tmt">&ldquo;Li em uma noite. Chorei de raiva e de orgulho. Todo patriota precisa ler isso. 22 sempre!&rdquo;</p><div class="tma">Maria C. &mdash; SP</div></div><div class="tm"><div class="tms">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tmt">&ldquo;Finalmente alguém reuniu tudo com fontes. Já mandei pra toda a família. Nunca vou desistir do nosso capitão.&rdquo;</p><div class="tma">Roberto S. &mdash; MG</div></div><div class="tm"><div class="tms">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tmt">&ldquo;Por esse preço não tem desculpa. É menos que um cafezinho. Deus, Pátria e Família!&rdquo;</p><div class="tma">Ana Paula R. &mdash; PR</div></div></div></div></section>
+
+<!-- BLOCO 9 --><section class="reveal"><div class="si"><div class="sd">&#9733; &#9733; &#9733;</div><h2 class="h2">O silêncio também é <span class="gt">uma escolha</span></h2><p class="sp">Existe quem leia tudo isso, se emocione, concorde com cada linha — e mesmo assim feche a página e siga em frente. Sem fazer nada. Sem compartilhar. Sem fortalecer o movimento.</p><p class="sp"><strong>E tudo bem. É uma escolha.</strong> Mas é preciso entender o que essa escolha significa.</p><p class="sp">Cada patriota que se cala é um espaço que o outro lado ocupa. Enquanto a gente hesita, a máquina do outro lado não para. A narrativa segue sendo construída. Os mesmos que perseguiram o Capitão continuam no poder, usando a sua omissão como combustível. <em>O silêncio de quem concorda é a maior arma de quem discorda.</em></p><p class="sp">Enquanto você decide se vale a pena ou não, o outro lado já decidiu. Já está investindo em propaganda, em narrativa, em reescrever a história que você viveu. Cada dia que a verdade não circula é um dia que a mentira ganha terreno.</p><div class="pq"><p>&ldquo;Não existe neutralidade quando o Brasil está em jogo. Ou você age, ou você assiste o país ser entregue.&rdquo;</p></div><p class="sp">Não é sobre um e-book. É sobre de que lado da história você escolhe estar. É sobre olhar para os seus filhos daqui a dez anos e saber que, quando precisou, <strong>você não ficou parado.</strong></p></div></section>
+
+<!-- BLOCO 10: OFERTA --><section class="offer reveal" id="oferta"><div class="si"><div class="badge">Sua vez de fazer parte</div><h2 class="h2">Garanta seu exemplar.<br><span class="gt">Fortaleça o movimento.</span></h2><div style="text-align:center;margin:28px 0"><img src="img/ebook-mockup.png" alt="E-book" style="max-width:260px;margin:0 auto;filter:drop-shadow(0 12px 32px rgba(0,0,0,.5))" loading="lazy"></div><div class="oc"><div class="oh"><h3>&#9733; Pacote Completo &mdash; Acervo Patriota</h3></div><div class="ob"><div class="oi-list"><div class="oi"><div class="ok">&#10003;</div><div class="ot"><strong>E-book completo</strong> &mdash; 189 páginas, 16 capítulos com fontes</div></div><div class="oi"><div class="ok">&#10003;</div><div class="ot"><strong>Anexo exclusivo</strong> &mdash; A conta, decisão por decisão</div></div><div class="oi"><div class="ok">&#10003;</div><div class="ot"><strong>Guia &ldquo;80 Realizações&rdquo;</strong> &mdash; Resumo visual para compartilhar</div></div><div class="oi"><div class="ok">&#10003;</div><div class="ot"><strong>Kit &ldquo;Dados Contra a Narrativa&rdquo;</strong> &mdash; Compilado com fontes</div></div><div class="oi"><div class="ok">&#10003;</div><div class="ot"><strong>Acesso ao Grupo VIP</strong> &mdash; Comunidade de patriotas informados</div></div></div><div class="pb"><div class="po">De R$ 97,00</div><div class="pc"><span class="pcr">R$</span><span class="pcv">14</span><span class="pcc">,90</span></div><div class="pi">Pagamento único &middot; Sem mensalidades</div></div><div class="symbolic"><p><strong>Por que R$ 14,90?</strong> Porque nosso objetivo não é lucrar — é espalhar a verdade. Este é um valor simbólico em apoio ao movimento. Cada exemplar que chega na mão de um patriota é mais um passo rumo à retomada do nosso Brasil.</p></div><a href="#" class="cta cta-full" id="ckBtn">Garantir meu exemplar agora</a><div class="og">&#128274; Garantia incondicional de 7 dias &mdash; 100% de volta.</div><div class="pm">Pix &middot; Cartão (até 12x) &middot; Boleto</div></div></div></div></section>
+
+<!-- FAQ --><section class="faq reveal"><div class="si"><h2 class="h2" style="text-align:center">Perguntas <span class="gt">comuns</span></h2><div class="fl"><div class="fi"><button class="fq">Como recebo o e-book?<span class="fa-icon">+</span></button><div class="fa"><div class="fai">Imediatamente após o pagamento, você recebe o link no e-mail. PDF para celular, tablet ou computador. Pix e cartão: instantâneo. Boleto: até 3 dias úteis.</div></div></div><div class="fi"><button class="fq">O pagamento é seguro?<span class="fa-icon">+</span></button><div class="fa"><div class="fai">Sim. Processado por plataformas certificadas com criptografia. Seus dados financeiros não passam por nós.</div></div></div><div class="fi"><button class="fq">E se eu não gostar?<span class="fa-icon">+</span></button><div class="fa"><div class="fai">7 dias de garantia incondicional. Devolvemos 100% sem perguntas e sem burocracia.</div></div></div><div class="fi"><button class="fq">R$ 14,90 é o preço mesmo?<span class="fa-icon">+</span></button><div class="fa"><div class="fai">Sim. É um valor simbólico porque nosso objetivo não é lucro — é alcance. Quanto mais gente informada, mais forte o movimento.</div></div></div><div class="fi"><button class="fq">Como ajudo a espalhar?<span class="fa-icon">+</span></button><div class="fa"><div class="fai">Garanta o seu e compartilhe o link desta página. Stories, grupo da família, WhatsApp. A retomada começa pela informação.</div></div></div></div></div></section>
+
+<!-- FINAL CTA --><section class="fcta reveal"><div class="si" style="text-align:center"><div class="badge">&#127463;&#127479; O momento &eacute; agora</div><h2 class="h2">O sistema quer que você fique no escuro.<br><span class="gt">Não deixe.</span></h2><p class="sp" style="text-align:center;max-width:520px;margin:0 auto 12px">Cada patriota informado é um obstáculo para quem quer reescrever a história. Cada um que fica parado é espaço que o outro lado ocupa.</p><p class="sp" style="text-align:center;max-width:520px;margin:0 auto 32px"><strong>R$ 14,90.</strong> Menos que um café. Mais que um ato de protesto. <em>Escolha o seu lado.</em></p><a href="#oferta" class="cta">Quero meu exemplar &rarr;</a></div></section>
+
+<footer><div class="fb">&#9733; Acervo Patriota</div><div class="fc">&copy; 2024 Acervo Patriota. Todos os direitos reservados.<br>Conte&uacute;do independente. Sem vincula&ccedil;&atilde;o partid&aacute;ria.</div><div class="fls"><a href="#">Termos de uso</a><a href="#">Privacidade</a><a href="#">Contato</a></div></footer>
+
+<script>
+var modal=document.getElementById('captureModal'),form=document.getElementById('captureForm'),btn=document.getElementById('btnSubmit'),wp=document.getElementById('whatsapp');
+wp.addEventListener('input',function(e){var v=e.target.value.replace(/\D/g,'');if(v.length>11)v=v.slice(0,11);if(v.length>7)v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);else if(v.length>2)v='('+v.slice(0,2)+') '+v.slice(2);else if(v.length>0)v='('+v;e.target.value=v});
+form.addEventListener('submit',function(e){e.preventDefault();var d={nome:document.getElementById('nome').value,email:document.getElementById('email').value,whatsapp:wp.value,timestamp:new Date().toISOString()};btn.textContent='Registrando...';btn.classList.add('loading');try{var l=JSON.parse(localStorage.getItem('acervo_leads')||'[]');l.push(d);localStorage.setItem('acervo_leads',JSON.stringify(l))}catch(err){}setTimeout(function(){modal.classList.remove('active');modal.classList.add('hidden');document.body.classList.remove('modal-open');window.scrollTo(0,0)},600)});
+document.querySelectorAll('.fq').forEach(function(b){b.addEventListener('click',function(){var i=this.parentElement,a=i.classList.contains('active');document.querySelectorAll('.fi').forEach(function(x){x.classList.remove('active')});if(!a)i.classList.add('active')})});
+var rv=document.querySelectorAll('.reveal');function cr(){var w=window.innerHeight;rv.forEach(function(e){if(e.getBoundingClientRect().top<w-60)e.classList.add('visible')})}window.addEventListener('scroll',cr);window.addEventListener('load',cr);
+var hc=document.getElementById('hCta');function chc(){var s=window.scrollY,p=document.body.scrollHeight-window.innerHeight;if(s>p*.45)hc.classList.add('v');else hc.classList.remove('v')}window.addEventListener('scroll',chc);
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(this.getAttribute('href'));if(t){var h=document.querySelector('header').offsetHeight+10;window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-h,behavior:'smooth'})}})});
+document.getElementById('ckBtn').addEventListener('click',function(e){e.preventDefault();alert('Configure o link do checkout: substitua pela URL do Hotmart, Kiwify ou outra plataforma.')});
+</script>
+</body>
+</html>
