@@ -146,7 +146,7 @@
         .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:translateY(0)}
     </style>
 </head>
-<body class="modal-open">
+<body>
 <div class="fs"></div>
 
 <!-- ===== BARRA AO VIVO ===== -->
@@ -155,24 +155,6 @@
     <span><span class="live-count" id="liveCount">347</span> patriotas conectados agora</span>
 </div>
 
-<!-- ===== MODAL DE CAPTURA ===== -->
-<div class="modal-overlay active" id="captureModal">
-    <div class="modal-bg"></div>
-    <div class="modal-card">
-        <div class="modal-brand"><div class="modal-brand-icon">&#9733;</div><div class="modal-brand-name">Acervo Patriota</div></div>
-        <div style="text-align:center"><div class="modal-badge">Acesso Exclusivo</div></div>
-        <h2 class="modal-title">A história que <em>tentaram apagar</em> agora está ao seu alcance</h2>
-        <p class="modal-sub">Cadastre-se para acessar o conteúdo completo. Sem filtros. Sem censura.</p>
-        <form id="captureForm">
-            <div class="form-group"><label>Seu nome</label><input type="text" id="nome" placeholder="Como podemos te chamar?" required></div>
-            <div class="form-group"><label>Seu melhor e-mail</label><input type="email" id="email" placeholder="seuemail@exemplo.com" required></div>
-            <div class="form-group"><label>WhatsApp (com DDD)</label><input type="tel" id="whatsapp" placeholder="(00) 00000-0000" required></div>
-            <button type="submit" class="btn-submit" id="btnSubmit">Quero fazer parte</button>
-        </form>
-        <div class="modal-trust">&#128274; Seus dados estão protegidos. Não enviamos spam.</div>
-        <div class="modal-counter"><div class="modal-counter-num">12.847</div><div class="modal-counter-label">patriotas já fazem parte</div></div>
-    </div>
-</div>
 
 <!-- ===== HEADER ===== -->
 <header><div class="hi"><div class="hb">&#9733; Acervo Patriota</div><a href="https://pay.cakto.com.br/36ydjt6_1433625" class="hc" id="hCta">Garantir meu exemplar</a></div></header>
@@ -232,9 +214,6 @@
 <footer><div class="fb">&#9733; Acervo Patriota</div><div class="fc">&copy; 2024 Acervo Patriota. Todos os direitos reservados.<br>Conte&uacute;do independente. Sem vincula&ccedil;&atilde;o partid&aacute;ria.</div><div class="fls"><a href="#">Termos de uso</a><a href="#">Privacidade</a><a href="#">Contato</a></div></footer>
 
 <script>
-var modal=document.getElementById('captureModal'),form=document.getElementById('captureForm'),btn=document.getElementById('btnSubmit'),wp=document.getElementById('whatsapp');
-wp.addEventListener('input',function(e){var v=e.target.value.replace(/\D/g,'');if(v.length>11)v=v.slice(0,11);if(v.length>7)v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);else if(v.length>2)v='('+v.slice(0,2)+') '+v.slice(2);else if(v.length>0)v='('+v;e.target.value=v});
-form.addEventListener('submit',function(e){e.preventDefault();var d={nome:document.getElementById('nome').value,email:document.getElementById('email').value,whatsapp:wp.value,timestamp:new Date().toISOString()};btn.textContent='Registrando...';btn.classList.add('loading');fetch('https://script.google.com/macros/s/AKfycbxulEVvnVuDVr66citYn9Fyy5VVc8zcJCgRVdDOP-PMVXtrlBvkh1QISuAvSIarwb_U/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(){modal.classList.remove('active');modal.classList.add('hidden');document.body.classList.remove('modal-open');window.scrollTo(0,0)}).catch(function(){modal.classList.remove('active');modal.classList.add('hidden');document.body.classList.remove('modal-open');window.scrollTo(0,0)})});
 document.querySelectorAll('.fq').forEach(function(b){b.addEventListener('click',function(){var i=this.parentElement,a=i.classList.contains('active');document.querySelectorAll('.fi').forEach(function(x){x.classList.remove('active')});if(!a)i.classList.add('active')})});
 var rv=document.querySelectorAll('.reveal');function cr(){var w=window.innerHeight;rv.forEach(function(e){if(e.getBoundingClientRect().top<w-60)e.classList.add('visible')})}window.addEventListener('scroll',cr);window.addEventListener('load',cr);
 var hc=document.getElementById('hCta'),hcLocked=false;function chc(){var s=window.scrollY,p=document.body.scrollHeight-window.innerHeight;if(s>p*.65){hc.classList.add('v');hcLocked=true}else if(!hcLocked){hc.classList.remove('v')}}window.addEventListener('scroll',chc);
